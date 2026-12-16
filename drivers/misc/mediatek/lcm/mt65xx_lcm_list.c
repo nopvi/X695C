@@ -1252,6 +1252,9 @@ struct LCM_DRIVER *lcm_driver_list[] = {
 	&nt36672a_fhdp_dsi_vdo_auo_cphy_lcm_drv,
 #endif
 
+#if defined(NT36672C_FHDP_DSI_CPHY_VDO_TXD_BOE_X695)
+	&nt36672c_fhdp_dsi_cphy_vdo_txd_boe_x695_lcm_drv,
+#endif
 #if defined(NT36672C_FHDP_DSI_VDO_AUO_CPHY)
 	&nt36672c_fhdp_dsi_vdo_auo_cphy_lcm_drv,
 #endif

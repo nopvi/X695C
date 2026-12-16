@@ -381,6 +381,11 @@
 #define GC02K0_SENSOR_ID                        0x2385
 #define OV16A10_SENSOR_ID                       0x561641
 #define GC02M1B_SENSOR_ID                       0x02e0
+#define SENSOR_DRVNAME_S5KGW1OFILM_MIPI_RAW        "s5kgw1ofilm_mipi_raw"
+#define SENSOR_DRVNAME_GC02M1B_MIPI_RAW        "gc02m1b_mipi_raw"
+#define SENSOR_DRVNAME_HI1631Q_MIPI_RAW        "hi1631q_mipi_raw"
+#define S5KGW1OFILM_SENSOR_ID                    0x0971
+#define HI1631Q_SENSOR_ID                        0x1631
 
 /* CAMERA DRIVER NAME */
 #define CAMERA_HW_DEVNAME                       "kd_camera_hw"
