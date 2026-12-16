@@ -40,8 +40,12 @@ toolchains the tree's `build.config.mtk.aarch64` points at), plus `bc`.
 ```
 
 Output: `out/arch/arm64/boot/Image.gz-dtb` plus the separate
-`x695_h854.dtb`. The GitHub workflow does the same build in CI and
-uploads both as artifacts.
+`x695_h854.dtb`. When `zip` is available the script also packs
+`Mikasa-Kernel-X695C.zip`: an AnyKernel3 flashable zip whose kernel
+payload is only `Image.gz-dtb` (the board DTB is appended inside it).
+Flash it from a custom recovery that supports A/B slot detection.
+The GitHub workflow does the same build in CI and uploads the zip
+together with the raw images as artifacts.
 
 For a boot.img the stock device uses header v2, page size 2048,
 base `0x40078000`, ramdisk offset `0x07c08000`, tags offset `0x0bc08000`,

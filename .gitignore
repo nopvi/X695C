@@ -130,3 +130,5 @@ kernel/configs/android-*.cfg
 !.github
 !.github/workflows
 !.github/workflows/build.yml
+anykernel/Image.gz-dtb
+Mikasa-Kernel-X695C.zip

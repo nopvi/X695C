@@ -14,7 +14,7 @@ jobs:
         run: |
           sudo rm -f /etc/apt/sources.list.d/microsoft-prod.list
           sudo apt-get update || true
-          sudo apt-get install -y bc wget
+          sudo apt-get install -y bc wget zip
 
       - name: toolchains
         run: |
@@ -30,10 +30,19 @@ jobs:
           GCC49_DIR: ${{ runner.temp }}/gcc49
         run: ./build.sh
 
+      - name: package flashable zip
+        run: |
+          cp out/arch/arm64/boot/Image.gz-dtb anykernel/Image.gz-dtb
+          cd anykernel
+          zip -r9 ../Mikasa-Kernel-X695C-${{ github.run_number }}.zip . -x '*.git*'
+          cd ..
+          unzip -l Mikasa-Kernel-X695C-${{ github.run_number }}.zip | grep Image
+
       - uses: actions/upload-artifact@v4
         with:
-          name: x695c-kernel
+          name: mikasa-kernel-x695c
           path: |
+            Mikasa-Kernel-X695C-*.zip
             out/arch/arm64/boot/Image.gz-dtb
             out/arch/arm64/boot/dts/mediatek/x695_h854.dtb
             out/.config
