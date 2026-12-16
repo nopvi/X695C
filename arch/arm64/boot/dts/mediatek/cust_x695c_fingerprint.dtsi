@@ -1,0 +1,63 @@
+/* Silead fingerprint on spi0 for X695C (stock dtbo fragment@5/@6).
+ * No tran_fp driver in this tree yet, node kept for when it lands.
+ */
+&pio {
+	fingerprint_default: fingerprint_default {
+	};
+	tran_fp_irq: gpio4_eint {
+		pins_cmd_dat {
+			pinmux = <PINMUX_GPIO4__FUNC_GPIO4>;
+			slew-rate = <0>;
+			bias-pull-down;
+			output-low;
+		};
+	};
+	tran_fp_irq_pd: gpio4_eint_pull_down {
+		pins_cmd_dat {
+			pinmux = <PINMUX_GPIO4__FUNC_GPIO4>;
+			slew-rate = <0>;
+			bias-pull-down;
+			output-low;
+		};
+	};
+	tran_fp_rst_hi: rst_out_one {
+		pins_cmd_dat {
+			pinmux = <PINMUX_GPIO3__FUNC_GPIO3>;
+			slew-rate = <1>;
+			bias-pull-down;
+			output-high;
+		};
+	};
+	tran_fp_rst_lo: rst_out_zero {
+		pins_cmd_dat {
+			pinmux = <PINMUX_GPIO3__FUNC_GPIO3>;
+			slew-rate = <1>;
+			bias-pull-down;
+			output-low;
+		};
+	};
+};
+&spi0 {
+	status = "okay";
+	#address-cells = <1>;
+	#size-cells = <0>;
+	fingerprint@0 {
+		compatible = "tran_fp";
+		reg = <0>;
+		spi-max-frequency = <27000000>;
+		interrupt-parent = <&pio>;
+		interrupts = <4 IRQ_TYPE_EDGE_RISING 4 0>;
+		debounce = <4 0>;
+		irq-gpio = <4>;
+		irq-gpio-std = <&pio 4 0x00>;
+		reset-gpio = <3>;
+		reset-gpio-std = <&pio 3 0x00>;
+		pinctrl-names = "tran_fp_default", "tran_fp_pin_irq", "tran_fp_irq_pull_down", "tran_fp_reset_high", "tran_fp_reset_low";
+		pinctrl-0 = <&fingerprint_default>;
+		pinctrl-1 = <&tran_fp_irq>;
+		pinctrl-2 = <&tran_fp_irq_pd>;
+		pinctrl-3 = <&tran_fp_rst_hi>;
+		pinctrl-4 = <&tran_fp_rst_lo>;
+		status = "okay";
+	};
+};
