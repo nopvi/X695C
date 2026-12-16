@@ -1,0 +1,36 @@
+name: build kernel
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: install deps
+        run: sudo apt-get update && sudo apt-get install -y bc wget
+
+      - name: toolchains
+        run: |
+          mkdir -p $RUNNER_TEMP/clang $RUNNER_TEMP/gcc49
+          wget -q https://android.googlesource.com/platform/prebuilts/clang/host/linux-x86/+archive/refs/heads/android11-release/clang-r383902.tar.gz -O $RUNNER_TEMP/clang.tar.gz
+          tar -xzf $RUNNER_TEMP/clang.tar.gz -C $RUNNER_TEMP/clang
+          wget -q https://android.googlesource.com/platform/prebuilts/gcc/linux-x86/aarch64/aarch64-linux-android-4.9/+archive/refs/heads/android11-release.tar.gz -O $RUNNER_TEMP/gcc49.tar.gz
+          tar -xzf $RUNNER_TEMP/gcc49.tar.gz -C $RUNNER_TEMP/gcc49
+
+      - name: build
+        env:
+          CLANG_DIR: ${{ runner.temp }}/clang
+          GCC49_DIR: ${{ runner.temp }}/gcc49
+        run: ./build.sh
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: x695c-kernel
+          path: |
+            out/arch/arm64/boot/Image.gz-dtb
+            out/arch/arm64/boot/dts/mediatek/x695_h854.dtb
+            out/.config
